@@ -1,0 +1,1171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Anshuman Singh — Video Editor & Content Creator</title>
+  <meta name="description" content="Anshuman Singh is a video editor and content creator specialising in short-form reels, long-form educational & sports content, thumbnail design, and Instagram post design.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400;1,700;1,900&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --black:        #080808;
+      --surface:      #111111;
+      --card:         #161616;
+      --white:        #f5f5f7;
+      --muted:        rgba(245, 245, 247, 0.5);
+      --border:       rgba(255, 255, 255, 0.09);
+      --accent:       #e8d5b0;
+      --font-display: 'Playfair Display', Georgia, serif;
+      --font-body:    'DM Sans', system-ui, sans-serif;
+      --ease:         cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      background: var(--black);
+      color: var(--white);
+      font-family: var(--font-body);
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      overflow-x: hidden;
+      cursor: none;
+    }
+    a    { color: inherit; text-decoration: none; cursor: none; }
+    button { cursor: none; font-family: inherit; }
+
+    /* ===== CUSTOM CURSOR ===== */
+    .cursor-dot {
+      position: fixed; top: 0; left: 0;
+      width: 12px; height: 12px;
+      background: var(--white);
+      border-radius: 50%;
+      pointer-events: none;
+      z-index: 9999;
+      mix-blend-mode: difference;
+      transform: translate(-50%, -50%);
+      transition: width 0.2s var(--ease), height 0.2s var(--ease);
+    }
+    .cursor-ring {
+      position: fixed; top: 0; left: 0;
+      width: 36px; height: 36px;
+      border: 0.5px solid rgba(255,255,255,0.4);
+      border-radius: 50%;
+      pointer-events: none;
+      z-index: 9999;
+      transform: translate(-50%, -50%);
+      transition: width 0.15s ease, height 0.15s ease, border-color 0.15s ease;
+    }
+    .cursor-hover .cursor-dot  { width: 24px; height: 24px; }
+    .cursor-hover .cursor-ring { width: 56px; height: 56px; border-color: var(--accent); }
+
+    /* ===== NAV ===== */
+    .nav {
+      position: fixed; top: 0; left: 0; right: 0;
+      z-index: 1000;
+      padding: 24px 60px;
+      transition: all 0.4s var(--ease);
+    }
+    .nav-container {
+      display: flex; align-items: center; justify-content: space-between;
+      max-width: 1140px;
+      margin: 0 auto;
+      width: 100%;
+    }
+    .nav.scrolled {
+      backdrop-filter: blur(20px) saturate(180%);
+      -webkit-backdrop-filter: blur(20px) saturate(180%);
+      background: rgba(8,8,8,0.72);
+      border-bottom: 0.5px solid var(--border);
+      padding-top: 16px; padding-bottom: 16px;
+    }
+    .nav-logo {
+      font-family: var(--font-display);
+      font-size: 22px; font-weight: 700;
+      letter-spacing: -0.02em;
+    }
+    .nav-logo span { color: var(--accent); }
+    .nav-links { display: flex; gap: 36px; list-style: none; }
+    .nav-links a {
+      font-size: 13px; text-transform: uppercase;
+      letter-spacing: 0.04em; color: var(--muted);
+      transition: color 0.3s var(--ease);
+    }
+    .nav-links a:hover { color: var(--white); }
+    .nav-cta {
+      font-size: 13px; text-transform: uppercase; letter-spacing: 0.04em;
+      color: var(--muted); background: transparent;
+      border: 0.5px solid var(--border); border-radius: 999px;
+      padding: 9px 22px; transition: all 0.3s var(--ease);
+    }
+    .nav-cta:hover { border-color: var(--accent); color: var(--accent); }
+
+    /* ===== HERO ===== */
+    .hero {
+      min-height: 100vh;
+      display: flex; flex-direction: column;
+      align-items: center; justify-content: center;
+      text-align: center;
+      position: relative; overflow: hidden;
+      padding: 120px 60px;
+    }
+    .hero-bg {
+      position: absolute; inset: 0;
+      background: radial-gradient(ellipse 80% 60% at 50% 20%, rgba(232,213,176,0.07), transparent);
+      pointer-events: none;
+    }
+    .hero-grid {
+      position: absolute; inset: 0;
+      background-image:
+        linear-gradient(rgba(255,255,255,0.04) 0.5px, transparent 0.5px),
+        linear-gradient(90deg, rgba(255,255,255,0.04) 0.5px, transparent 0.5px);
+      background-size: 80px 80px;
+      pointer-events: none;
+    }
+    .hero-content { position: relative; z-index: 1; }
+    .hero-eyebrow {
+      display: flex; align-items: center; justify-content: center;
+      gap: 16px; margin-bottom: 32px;
+    }
+    .eyebrow-line {
+      display: inline-block; width: 0; height: 0.5px;
+      background: var(--accent); opacity: 0.6;
+    }
+    .eyebrow-text {
+      font-size: 11px; text-transform: uppercase;
+      letter-spacing: 0.18em; color: var(--accent); font-weight: 400;
+    }
+    .hero-title {
+      font-family: var(--font-display);
+      font-size: clamp(48px, 7.5vw, 100px);
+      font-weight: 900;
+      letter-spacing: -0.03em;
+      line-height: 0.95;
+      margin-bottom: 28px;
+    }
+    .hero-title-line { overflow: hidden; display: block; }
+    .hero-title-inner { display: block; }
+    .hero-title-italic { font-style: italic; color: var(--accent); }
+    .hero-subtitle {
+      font-size: 17px; color: var(--muted);
+      max-width: 540px; margin: 0 auto 40px;
+      line-height: 1.7; font-weight: 300;
+    }
+    .hero-actions { display: flex; gap: 16px; justify-content: center; flex-wrap: wrap; }
+    .btn-solid {
+      display: inline-flex; align-items: center; gap: 8px;
+      font-size: 14px; font-weight: 500;
+      padding: 14px 32px; border-radius: 999px;
+      background: var(--white); color: var(--black);
+      border: none; transition: all 0.3s var(--ease);
+      letter-spacing: 0.01em;
+    }
+    .btn-solid:hover { background: var(--accent); }
+    .btn-ghost {
+      display: inline-flex; align-items: center; gap: 8px;
+      font-size: 14px; font-weight: 400;
+      padding: 14px 32px; border-radius: 999px;
+      background: transparent; color: var(--white);
+      border: 0.5px solid var(--border);
+      transition: all 0.3s var(--ease);
+      letter-spacing: 0.01em;
+    }
+    .btn-ghost:hover { background: rgba(255,255,255,0.06); border-color: rgba(255,255,255,0.2); }
+    .hero-scroll-hint {
+      position: absolute; bottom: 40px; left: 50%;
+      transform: translateX(-50%);
+      display: flex; flex-direction: column;
+      align-items: center; gap: 10px;
+    }
+    .scroll-text { font-size: 11px; text-transform: uppercase; letter-spacing: 0.18em; color: var(--muted); }
+    .scroll-line { width: 0.5px; height: 32px; background: var(--muted); transform-origin: top center; }
+
+    /* ===== PHILOSOPHY ===== */
+    .philosophy {
+      padding: 80px 60px;
+      text-align: center;
+      background: var(--surface);
+      border-top: 0.5px solid var(--border);
+      border-bottom: 0.5px solid var(--border);
+    }
+    .philosophy-quote {
+      font-family: var(--font-display);
+      font-style: italic;
+      font-size: clamp(18px, 2.5vw, 28px);
+      line-height: 1.7;
+      color: rgba(245,245,247,0.85);
+      max-width: 780px;
+      margin: 0 auto;
+      font-weight: 400;
+    }
+    .philosophy-quote em {
+      color: var(--accent);
+      font-style: italic;
+    }
+    .philosophy-attr {
+      margin-top: 20px;
+      font-size: 12px;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+    }
+
+    /* ===== MARQUEE ===== */
+    .marquee-strip {
+      height: 56px;
+      background: var(--surface);
+      border-bottom: 0.5px solid var(--border);
+      overflow: hidden; display: flex; align-items: center;
+    }
+    .marquee-track {
+      display: flex; align-items: center;
+      white-space: nowrap;
+    }
+    .marquee-item {
+      display: flex; align-items: center; gap: 12px;
+      padding: 0 28px; font-size: 12px;
+      text-transform: uppercase; letter-spacing: 0.1em;
+      color: var(--muted);
+      border-right: 0.5px solid var(--border);
+      height: 56px;
+    }
+    .marquee-dot { width: 4px; height: 4px; background: var(--accent); border-radius: 50%; flex-shrink: 0; }
+
+    /* ===== SHARED SECTION PRIMITIVES ===== */
+    .section-label {
+      font-size: 11px; text-transform: uppercase;
+      color: var(--accent); letter-spacing: 0.16em;
+      margin-bottom: 12px; font-weight: 400;
+    }
+    .section-title {
+      font-family: var(--font-display);
+      font-size: clamp(32px, 4vw, 52px);
+      font-weight: 700; letter-spacing: -0.02em; line-height: 1.1;
+    }
+    .section-header {
+      display: flex; justify-content: space-between;
+      align-items: flex-end;
+      padding-bottom: 40px; margin: 0 auto 48px;
+      border-bottom: 0.5px solid var(--border);
+      max-width: 1140px;
+      width: 100%;
+    }
+    .section-link {
+      font-size: 14px; color: var(--muted);
+      transition: color 0.3s var(--ease);
+      white-space: nowrap; flex-shrink: 0;
+    }
+    .section-link:hover { color: var(--accent); }
+
+    /* ===== PORTFOLIO CARD BASE ===== */
+    .portfolio-section { padding: 120px 60px; }
+    .portfolio-section.alt { background: var(--surface); border-top: 0.5px solid var(--border); border-bottom: 0.5px solid var(--border); }
+
+    .p-card {
+      background: var(--card);
+      border: 0.5px solid var(--border);
+      border-radius: 12px;
+      overflow: hidden;
+      cursor: pointer;
+      transform-style: preserve-3d;
+      transition: border-color 0.3s var(--ease);
+      will-change: transform;
+      text-decoration: none;
+      display: block;
+    }
+    .p-card:hover { border-color: rgba(255,255,255,0.18); }
+
+    .p-thumb {
+      position: relative;
+      display: flex; align-items: center; justify-content: center;
+      overflow: hidden;
+    }
+    .p-play {
+      width: 52px; height: 52px;
+      border-radius: 50%;
+      background: rgba(255,255,255,0.12);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 0.5px solid rgba(255,255,255,0.25);
+      display: flex; align-items: center; justify-content: center;
+      opacity: 0; transform: scale(0.8);
+      transition: all 0.3s var(--ease);
+    }
+    .p-card:hover .p-play { opacity: 1; transform: scale(1); }
+    .p-play svg { width: 16px; height: 16px; fill: var(--white); margin-left: 2px; }
+
+    .p-pill {
+      position: absolute; top: 12px; left: 12px;
+      font-size: 10px; text-transform: uppercase;
+      color: var(--accent); letter-spacing: 0.08em;
+      background: rgba(8,8,8,0.7);
+      border: 0.5px solid var(--accent);
+      border-radius: 999px; padding: 5px 12px;
+      backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px);
+    }
+    .p-platform-badge {
+      position: absolute; top: 12px; right: 12px;
+      display: flex; align-items: center; gap: 5px;
+      font-size: 10px; font-weight: 500;
+      color: var(--white);
+      background: rgba(8,8,8,0.72);
+      border-radius: 999px; padding: 5px 10px;
+      backdrop-filter: blur(8px);
+    }
+    .p-platform-badge svg { width: 12px; height: 12px; fill: var(--white); }
+
+    .p-footer { padding: 18px 20px; }
+    .p-title { font-family: var(--font-display); font-size: 17px; font-weight: 700; margin-bottom: 4px; }
+    .p-meta  { font-size: 12px; color: var(--muted); }
+
+    /* ===== SHORT-FORM ===== */
+    .sf-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 16px;
+      perspective: 1200px;
+      max-width: 1140px;
+      margin: 0 auto;
+    }
+    .sf-card .p-thumb { aspect-ratio: 9/16; }
+    .p-thumb-img {
+      position: absolute; inset: 0;
+      width: 100%; height: 100%;
+      object-fit: cover;
+      z-index: 0;
+    }
+    .sf-g1 { background: linear-gradient(160deg, #0d0f1a 0%, #1a1040 60%, #2a0d3a 100%); }
+    .sf-g2 { background: linear-gradient(160deg, #120a1a 0%, #2d0f1f 60%, #1a0a0a 100%); }
+    .sf-g3 { background: linear-gradient(160deg, #091218 0%, #0f2230 60%, #0d1a22 100%); }
+    .sf-g4 { background: linear-gradient(160deg, #110f00 0%, #2a1f00 60%, #1a1200 100%); }
+    .sf-g5 { background: linear-gradient(160deg, #0a1a0d 0%, #0d2a1a 60%, #0a180d 100%); }
+    .sf-g6 { background: linear-gradient(160deg, #1a0d0d 0%, #2d1010 60%, #1a0808 100%); }
+    .sf-g7 { background: linear-gradient(160deg, #0d0a1a 0%, #1a1040 60%, #100830 100%); }
+    .sf-g8 { background: linear-gradient(160deg, #0f1a18 0%, #0d2a22 60%, #0a1a15 100%); }
+
+    /* ===== LONG-FORM ===== */
+    .lf-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+      perspective: 1200px;
+      max-width: 1140px;
+      margin: 0 auto;
+    }
+    .lf-card .p-thumb { aspect-ratio: 16/9; }
+    .lf-g1 { background: linear-gradient(135deg, #1a1a2e, #0d1b2a); }
+    .lf-g2 { background: linear-gradient(135deg, #1c1c1c, #2d1b1b); }
+    .lf-g3 { background: linear-gradient(135deg, #0f1923, #1a2840); }
+    .lf-g4 { background: linear-gradient(135deg, #1a1205, #2d1f00); }
+
+    /* ===== THUMBNAILS ===== */
+    .th-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+      perspective: 1200px;
+      max-width: 1140px;
+      margin: 0 auto;
+    }
+    .th-grid .p-thumb { aspect-ratio: 16/9; }
+    .th-inner {
+      position: absolute; inset: 0;
+      display: flex; flex-direction: column;
+      align-items: center; justify-content: center;
+      padding: 20px; text-align: center;
+    }
+    .th-main-text {
+      font-family: var(--font-display);
+      font-weight: 900;
+      letter-spacing: -0.03em;
+      line-height: 1.05;
+      text-shadow: 0 2px 20px rgba(0,0,0,0.8);
+    }
+    .th-sub-text {
+      font-size: 11px; text-transform: uppercase;
+      letter-spacing: 0.1em; margin-top: 8px;
+      color: var(--muted);
+      text-shadow: 0 1px 8px rgba(0,0,0,0.9);
+    }
+    .th-g1 { background: linear-gradient(135deg, #0d0221 0%, #2a0050 50%, #0d0221 100%); }
+    .th-g2 { background: linear-gradient(135deg, #0a1500 0%, #1a3300 50%, #0a1500 100%); }
+    .th-g3 { background: linear-gradient(135deg, #1a0000 0%, #3d0000 50%, #1a0000 100%); }
+    .th-g4 { background: linear-gradient(135deg, #00111a 0%, #002233 50%, #001a2e 100%); }
+    .th-g5 { background: linear-gradient(135deg, #111100 0%, #292900 50%, #111100 100%); }
+    .th-g6 { background: linear-gradient(135deg, #0a001a 0%, #1f0040 50%, #0a001a 100%); }
+
+    /* ===== INSTAGRAM POSTS ===== */
+    .ig-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 16px;
+      perspective: 1200px;
+      max-width: 1140px;
+      margin: 0 auto;
+    }
+    .ig-grid .p-thumb { aspect-ratio: 1/1; }
+    .ig-inner {
+      position: absolute; inset: 0;
+      display: flex; flex-direction: column;
+      align-items: center; justify-content: center;
+      padding: 20px; text-align: center;
+    }
+    .ig-headline {
+      font-family: var(--font-display);
+      font-weight: 900;
+      letter-spacing: -0.02em;
+      line-height: 1.05;
+      text-shadow: 0 2px 16px rgba(0,0,0,0.8);
+    }
+    .ig-sub {
+      font-size: 10px; text-transform: uppercase;
+      letter-spacing: 0.14em; color: var(--muted);
+      margin-top: 8px;
+      text-shadow: 0 1px 8px rgba(0,0,0,0.9);
+    }
+    .ig-account-badge {
+      position: absolute; bottom: 12px; left: 16px;
+      display: flex; align-items: center; gap: 6px;
+    }
+    .ig-account-badge span { font-size: 10px; color: var(--muted); letter-spacing: 0.02em; }
+    .ig-account-badge svg { width: 14px; height: 14px; stroke: var(--accent); fill: none; stroke-width: 1.5; }
+
+    .ig-g1 { background: linear-gradient(160deg, #1a0530 0%, #2d0d50 50%, #0d0221 100%); }
+    .ig-g2 { background: linear-gradient(160deg, #001a14 0%, #00332a 50%, #001a14 100%); }
+    .ig-g3 { background: linear-gradient(160deg, #1a0808 0%, #331010 50%, #200808 100%); }
+    .ig-g4 { background: linear-gradient(160deg, #0a0a1a 0%, #151528 50%, #0a0a18 100%); }
+    .ig-g5 { background: linear-gradient(160deg, #1a1000 0%, #332000 50%, #1a1000 100%); }
+    .ig-g6 { background: linear-gradient(160deg, #00101a 0%, #002030 50%, #00101a 100%); }
+    .ig-g7 { background: linear-gradient(160deg, #100018 0%, #200030 50%, #10001a 100%); }
+    .ig-g8 { background: linear-gradient(160deg, #001800 0%, #002d00 50%, #001800 100%); }
+
+    /* ===== UNPUBLISHED CTA ===== */
+    .unpublished-cta {
+      padding: 100px 60px;
+      text-align: center;
+      position: relative; overflow: hidden;
+    }
+    .unpublished-cta-bg {
+      position: absolute; inset: 0;
+      background: radial-gradient(ellipse 70% 60% at 50% 50%, rgba(232,213,176,0.06), transparent);
+      pointer-events: none;
+    }
+    .unpublished-content {
+      position: relative; z-index: 1;
+      max-width: 600px; margin: 0 auto;
+    }
+    .unpublished-headline {
+      font-family: var(--font-display);
+      font-size: clamp(28px, 4vw, 48px);
+      font-weight: 900;
+      letter-spacing: -0.02em;
+      line-height: 1.1;
+      margin-bottom: 16px;
+    }
+    .unpublished-headline em {
+      font-style: italic; color: var(--accent); display: block;
+    }
+    .unpublished-sub {
+      font-size: 15px; color: var(--muted);
+      font-weight: 300; line-height: 1.7;
+      margin-bottom: 32px;
+    }
+
+    /* ===== TOOLS BAR ===== */
+    .tools-bar {
+      padding: 48px 60px;
+      background: var(--surface);
+      border-top: 0.5px solid var(--border);
+      border-bottom: 0.5px solid var(--border);
+      text-align: center;
+    }
+    .tools-label {
+      font-size: 11px; text-transform: uppercase;
+      color: var(--accent); letter-spacing: 0.16em;
+      margin-bottom: 20px; font-weight: 400;
+    }
+    .tools-row {
+      display: flex; flex-wrap: wrap;
+      gap: 10px; justify-content: center;
+    }
+    .tool-tag {
+      display: inline-flex; align-items: center; gap: 8px;
+      font-size: 11px; text-transform: uppercase;
+      letter-spacing: 0.08em; color: var(--muted);
+      border: 0.5px solid var(--border);
+      border-radius: 999px; padding: 8px 18px;
+      transition: all 0.3s var(--ease);
+    }
+    .tool-tag img {
+      width: 14px; height: 14px;
+      filter: invert(1);
+      opacity: 0.65;
+      transition: all 0.3s var(--ease);
+    }
+    .tool-tag:hover {
+      border-color: rgba(232,213,176,0.4);
+      color: var(--accent);
+    }
+    .tool-tag:hover img {
+      opacity: 1;
+    }
+
+    /* ===== FOOTER ===== */
+    .footer {
+      padding: 48px 60px;
+      border-top: 0.5px solid var(--border);
+    }
+    .footer-top {
+      display: flex; align-items: center;
+      justify-content: space-between;
+      margin: 0 auto 32px;
+      padding-bottom: 24px;
+      border-bottom: 0.5px solid var(--border);
+      max-width: 1140px;
+      width: 100%;
+    }
+    .footer-logo { font-family: var(--font-display); font-size: 18px; font-weight: 700; }
+    .footer-logo span { color: var(--accent); }
+    .footer-nav { display: flex; gap: 32px; list-style: none; }
+    .footer-nav a {
+      font-size: 12px; text-transform: uppercase;
+      letter-spacing: 0.08em; color: var(--muted);
+      transition: color 0.3s var(--ease);
+    }
+    .footer-nav a:hover { color: var(--white); }
+    .footer-bottom {
+      display: flex; align-items: center;
+      justify-content: space-between;
+      max-width: 1140px;
+      margin: 0 auto;
+      width: 100%;
+    }
+    .footer-socials {
+      display: flex; gap: 20px; list-style: none;
+    }
+    .footer-socials a {
+      font-size: 12px; color: var(--muted);
+      transition: color 0.3s var(--ease);
+      display: flex; align-items: center; gap: 6px;
+    }
+    .footer-socials a:hover { color: var(--accent); }
+    .footer-socials svg { width: 14px; height: 14px; stroke: currentColor; fill: none; stroke-width: 1.5; }
+    .footer-copy { font-size: 12px; color: rgba(245,245,247,0.25); }
+
+    /* ===== REVEAL ===== */
+    .reveal       { opacity: 0; transform: translateY(32px); }
+    .clip-reveal  { clip-path: inset(0 100% 0 0); }
+
+    /* ===== NOISE TEXTURE ===== */
+    .noise-overlay {
+      position: fixed; top: -50%; left: -50%; right: -50%; bottom: -50%;
+      width: 200%; height: 200%;
+      background: transparent url('data:image/svg+xml,%3Csvg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg"%3E%3Cfilter id="noiseFilter"%3E%3CfeTurbulence type="fractalNoise" baseFrequency="0.65" numOctaves="3" stitchTiles="stitch"/%3E%3C/filter%3E%3Crect width="100%25" height="100%25" filter="url(%23noiseFilter)"/%3E%3C/svg%3E');
+      opacity: 0.05;
+      pointer-events: none;
+      z-index: 9998;
+      animation: noise-anim 0.2s infinite;
+    }
+    @keyframes noise-anim {
+      0% { transform: translate(0, 0); }
+      10% { transform: translate(-5%, -5%); }
+      20% { transform: translate(-10%, 5%); }
+      30% { transform: translate(5%, -10%); }
+      40% { transform: translate(-5%, 15%); }
+      50% { transform: translate(-10%, 5%); }
+      60% { transform: translate(15%, 0); }
+      70% { transform: translate(0, 10%); }
+      80% { transform: translate(-15%, 0); }
+      90% { transform: translate(10%, 5%); }
+      100% { transform: translate(5%, 0); }
+    }
+
+    /* ===== RESPONSIVE 1024 ===== */
+    @media (max-width: 1024px) {
+      .nav, .hero, .portfolio-section, .footer,
+      .philosophy, .tools-bar, .unpublished-cta {
+        padding-left: 32px; padding-right: 32px;
+      }
+      .sf-grid { grid-template-columns: repeat(2, 1fr); }
+      .lf-grid { grid-template-columns: repeat(2, 1fr); }
+      .ig-grid { grid-template-columns: repeat(3, 1fr); }
+    }
+
+    /* ===== RESPONSIVE 640 ===== */
+    @media (max-width: 640px) {
+      .hero, .portfolio-section, .footer,
+      .philosophy, .tools-bar, .unpublished-cta {
+        padding: 64px 16px;
+      }
+      .nav { padding: 16px; }
+      .nav-links { display: none; }
+      .footer-top, .footer-bottom { flex-direction: column; gap: 16px; text-align: center; }
+      .footer-nav { flex-wrap: wrap; justify-content: center; gap: 16px; }
+      .footer-socials { flex-wrap: wrap; justify-content: center; }
+      .hero-actions { flex-direction: column; align-items: center; }
+      .section-header { flex-direction: column; align-items: flex-start; gap: 16px; }
+
+      .sf-grid { grid-template-columns: repeat(2, 1fr); }
+      .lf-grid { grid-template-columns: 1fr; }
+      .th-grid { grid-template-columns: repeat(2, 1fr); }
+      .ig-grid { grid-template-columns: repeat(2, 1fr); }
+
+      .cursor-dot, .cursor-ring { display: none; }
+      body, a, button { cursor: auto; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NOISE -->
+  <div class="noise-overlay"></div>
+
+  <!-- Cursor -->
+  <div class="cursor-dot" id="cursorDot"></div>
+  <div class="cursor-ring" id="cursorRing"></div>
+
+  <!-- NAV -->
+  <nav class="nav" id="nav">
+    <div class="nav-container">
+      <a href="#" class="nav-logo">Anshuman Singh<span>.</span></a>
+      <ul class="nav-links">
+        <li><a href="#short-form">Short-form</a></li>
+        <li><a href="#long-form">Long-form</a></li>
+      </ul>
+      <a href="mailto:theanshuman8singh@gmail.com" class="nav-cta">Get in Touch</a>
+    </div>
+  </nav>
+
+  <!-- HERO -->
+  <section class="hero" id="hero">
+    <div class="hero-bg"></div>
+    <div class="hero-grid"></div>
+    <div class="hero-content">
+      <div class="hero-eyebrow">
+        <span class="eyebrow-line"></span>
+        <span class="eyebrow-text">Video Editor &amp; Content Creator</span>
+        <span class="eyebrow-line"></span>
+      </div>
+      <div class="hero-avatar" style="margin-bottom: 24px;">
+        <img src="images/anshuman's image.jpg" alt="Anshuman Singh" style="width: clamp(120px, 10vw, 160px); height: clamp(120px, 10vw, 160px); border-radius: 50%; object-fit: cover; border: 1px solid var(--border); padding: 5px;">
+      </div>
+      <h1 class="hero-title" style="font-size: clamp(44px, 8vw, 110px); text-transform: uppercase; letter-spacing: -0.04em; margin-bottom: 16px;">
+        <span class="hero-title-line">
+          <span class="hero-title-inner">Anshuman</span>
+        </span>
+        <span class="hero-title-line">
+          <span class="hero-title-inner">Singh<span style="color: var(--accent);">.</span></span>
+        </span>
+      </h1>
+      <p class="hero-subtitle" style="font-family: var(--font-display); font-size: clamp(16px, 2.2vw, 22px); font-style: italic; color: var(--accent); margin: 0 auto 20px; max-width: 650px;">
+        "Every client brief is a story waiting to be told."
+      </p>
+      <p class="hero-subtitle">Short-form reels and long-form educational &amp; sports content — all crafted with purpose.</p>
+      <div class="hero-actions">
+        <a href="#short-form" class="btn-solid">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="5 3 19 12 5 21 5 3"></polygon></svg>
+          View Work
+        </a>
+        <a href="mailto:theanshuman8singh@gmail.com" class="btn-ghost">Start a Project</a>
+      </div>
+    </div>
+    <div class="hero-scroll-hint">
+      <span class="scroll-text">Scroll</span>
+      <div class="scroll-line"></div>
+    </div>
+  </section>
+
+  <!-- PHILOSOPHY -->
+  <div class="philosophy reveal">
+    <p class="philosophy-quote">"Great video editing is <em>invisible</em> — it serves the story, evokes emotion, and guides the viewer effortlessly. Every cut, transition, and effect should have purpose. My goal is to make the viewer <em>feel</em>, not notice the edit."</p>
+    <div class="philosophy-attr">— Anshuman Singh</div>
+  </div>
+
+  <!-- MARQUEE -->
+  <div class="marquee-strip">
+    <div class="marquee-track" id="marqueeTrack">
+      <div class="marquee-item"><span class="marquee-dot"></span>Short-form Edits</div>
+      <div class="marquee-item"><span class="marquee-dot"></span>Long-form Content</div>
+      <div class="marquee-item"><span class="marquee-dot"></span>Sports Content</div>
+      <div class="marquee-item"><span class="marquee-dot"></span>Educational Videos</div>
+      <div class="marquee-item"><span class="marquee-dot"></span>Reels &amp; TikToks</div>
+      <div class="marquee-item"><span class="marquee-dot"></span>Content Creation</div>
+      <!-- duplicate -->
+      <div class="marquee-item"><span class="marquee-dot"></span>Short-form Edits</div>
+      <div class="marquee-item"><span class="marquee-dot"></span>Long-form Content</div>
+      <div class="marquee-item"><span class="marquee-dot"></span>Sports Content</div>
+      <div class="marquee-item"><span class="marquee-dot"></span>Educational Videos</div>
+      <div class="marquee-item"><span class="marquee-dot"></span>Content Creation</div>
+    </div>
+  </div>
+
+  <!-- ================================================================
+       01 · SHORT-FORM
+  ================================================================ -->
+  <section class="portfolio-section" id="short-form">
+    <div class="section-header">
+      <div>
+        <div class="section-label reveal">01 — Short-form</div>
+        <h2 class="section-title clip-reveal">Edits that stop the scroll.</h2>
+      </div>
+      <a href="https://www.instagram.com/insidebanters/" target="_blank" class="section-link reveal">See more on Instagram →</a>
+    </div>
+
+    <div class="sf-grid">
+      <a href="https://www.instagram.com/reel/DZp1X2_zqPx/?utm_source=ig_web_copy_link&igsh=MzRlODBiNWFlZA==" target="_blank" class="p-card sf-card reveal">
+        <div class="p-thumb sf-g1">
+          <img class="p-thumb-img" src="images/sf-sports-new.jpg" alt="Sports Content" loading="lazy">
+          <span class="p-pill">Sports</span>
+          <div class="p-platform-badge">
+            <svg viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="20" rx="5" ry="5" fill="none" stroke="currentColor" stroke-width="1.5"/><circle cx="12" cy="12" r="5" fill="none" stroke="currentColor" stroke-width="1.5"/><circle cx="18" cy="6" r="1.2" fill="currentColor" stroke="none"/></svg>
+            Reel
+          </div>
+          <div class="p-play"><svg viewBox="0 0 24 24"><polygon points="8 5 19 12 8 19 8 5"></polygon></svg></div>
+        </div>
+        <div class="p-footer">
+          <div class="p-title">Sports Highlights Reel</div>
+          <div class="p-meta">Instagram Reel · Sports · Published</div>
+        </div>
+      </a>
+
+      <a href="https://www.instagram.com/reel/DYxKhO8Tfgi/?utm_source=ig_web_copy_link&igsh=MzRlODBiNWFlZA==" target="_blank" class="p-card sf-card reveal" data-delay="0.06">
+        <div class="p-thumb sf-g2">
+          <img class="p-thumb-img" src="images/sf-sports-new-6.jpg" alt="Sports Content" loading="lazy">
+          <span class="p-pill">Sports</span>
+          <div class="p-platform-badge">
+            <svg viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="20" rx="5" ry="5" fill="none" stroke="currentColor" stroke-width="1.5"/><circle cx="12" cy="12" r="5" fill="none" stroke="currentColor" stroke-width="1.5"/><circle cx="18" cy="6" r="1.2" fill="currentColor" stroke="none"/></svg>
+            Reel
+          </div>
+          <div class="p-play"><svg viewBox="0 0 24 24"><polygon points="8 5 19 12 8 19 8 5"></polygon></svg></div>
+        </div>
+        <div class="p-footer">
+          <div class="p-title">Sports Content Edit</div>
+          <div class="p-meta">Instagram Reel · Sports · Published</div>
+        </div>
+      </a>
+
+      <a href="https://www.instagram.com/p/DYsOXS1PYKi/" target="_blank" class="p-card sf-card reveal" data-delay="0.1">
+        <div class="p-thumb sf-g3">
+          <img class="p-thumb-img" src="images/sf-sports-5.jpg" alt="Sports Content" loading="lazy">
+          <span class="p-pill">Sports</span>
+          <div class="p-platform-badge">
+            <svg viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="20" rx="5" ry="5" fill="none" stroke="currentColor" stroke-width="1.5"/><circle cx="12" cy="12" r="5" fill="none" stroke="currentColor" stroke-width="1.5"/><circle cx="18" cy="6" r="1.2" fill="currentColor" stroke="none"/></svg>
+            Post
+          </div>
+          <div class="p-play"><svg viewBox="0 0 24 24"><polygon points="8 5 19 12 8 19 8 5"></polygon></svg></div>
+        </div>
+        <div class="p-footer">
+          <div class="p-title">Sports Content</div>
+          <div class="p-meta">Instagram Post · Sports · Published</div>
+        </div>
+      </a>
+
+      <a href="https://www.instagram.com/p/DYkfIYBPqPK/" target="_blank" class="p-card sf-card reveal" data-delay="0.14">
+        <div class="p-thumb sf-g4">
+          <img class="p-thumb-img" src="images/sf-sports-1.jpg" alt="Sports Content" loading="lazy">
+          <span class="p-pill">Sports</span>
+          <div class="p-platform-badge">
+            <svg viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="20" rx="5" ry="5" fill="none" stroke="currentColor" stroke-width="1.5"/><circle cx="12" cy="12" r="5" fill="none" stroke="currentColor" stroke-width="1.5"/><circle cx="18" cy="6" r="1.2" fill="currentColor" stroke="none"/></svg>
+            Post
+          </div>
+          <div class="p-play"><svg viewBox="0 0 24 24"><polygon points="8 5 19 12 8 19 8 5"></polygon></svg></div>
+        </div>
+        <div class="p-footer">
+          <div class="p-title">Sports Content</div>
+          <div class="p-meta">Instagram Post · Sports · Published</div>
+        </div>
+      </a>
+
+      <a href="https://www.instagram.com/p/DYfO4QEvk4T/" target="_blank" class="p-card sf-card reveal" data-delay="0.06">
+        <div class="p-thumb sf-g5">
+          <img class="p-thumb-img" src="images/sf-sports-4.jpg" alt="Sports Content" loading="lazy">
+          <span class="p-pill">Sports</span>
+          <div class="p-platform-badge">
+            <svg viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="20" rx="5" ry="5" fill="none" stroke="currentColor" stroke-width="1.5"/><circle cx="12" cy="12" r="5" fill="none" stroke="currentColor" stroke-width="1.5"/><circle cx="18" cy="6" r="1.2" fill="currentColor" stroke="none"/></svg>
+            Post
+          </div>
+          <div class="p-play"><svg viewBox="0 0 24 24"><polygon points="8 5 19 12 8 19 8 5"></polygon></svg></div>
+        </div>
+        <div class="p-footer">
+          <div class="p-title">Sports Content</div>
+          <div class="p-meta">Instagram Post · Sports · Published</div>
+        </div>
+      </a>
+
+      <a href="https://www.instagram.com/reel/DV_QFeHCA2m/" target="_blank" class="p-card sf-card reveal" data-delay="0.1">
+        <div class="p-thumb sf-g6">
+          <img class="p-thumb-img" src="images/sf-sports-2.jpg" alt="Sports Content" loading="lazy">
+          <span class="p-pill">Sports</span>
+          <div class="p-platform-badge">
+            <svg viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="20" rx="5" ry="5" fill="none" stroke="currentColor" stroke-width="1.5"/><circle cx="12" cy="12" r="5" fill="none" stroke="currentColor" stroke-width="1.5"/><circle cx="18" cy="6" r="1.2" fill="currentColor" stroke="none"/></svg>
+            Reel
+          </div>
+          <div class="p-play"><svg viewBox="0 0 24 24"><polygon points="8 5 19 12 8 19 8 5"></polygon></svg></div>
+        </div>
+        <div class="p-footer">
+          <div class="p-title">Sports Content — Short Edit</div>
+          <div class="p-meta">Instagram Reel · Sports · Published</div>
+        </div>
+      </a>
+
+      <a href="https://www.instagram.com/p/DWq_5GEE5-c/" target="_blank" class="p-card sf-card reveal" data-delay="0.14">
+        <div class="p-thumb sf-g7">
+          <img class="p-thumb-img" src="images/sf-sports-6.jpg" alt="Sports Content" loading="lazy">
+          <span class="p-pill">Sports</span>
+          <div class="p-platform-badge">
+            <svg viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="20" rx="5" ry="5" fill="none" stroke="currentColor" stroke-width="1.5"/><circle cx="12" cy="12" r="5" fill="none" stroke="currentColor" stroke-width="1.5"/><circle cx="18" cy="6" r="1.2" fill="currentColor" stroke="none"/></svg>
+            Post
+          </div>
+          <div class="p-play"><svg viewBox="0 0 24 24"><polygon points="8 5 19 12 8 19 8 5"></polygon></svg></div>
+        </div>
+        <div class="p-footer">
+          <div class="p-title">Sports Content</div>
+          <div class="p-meta">Instagram Post · Sports · Published</div>
+        </div>
+      </a>
+
+      <a href="https://www.instagram.com/reel/DWbdXZgDzPQ/" target="_blank" class="p-card sf-card reveal" data-delay="0.18">
+        <div class="p-thumb sf-g8">
+          <img class="p-thumb-img" src="images/sf-sports-3.jpg" alt="Sports Content" loading="lazy">
+          <span class="p-pill">Sports</span>
+          <div class="p-platform-badge">
+            <svg viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="20" rx="5" ry="5" fill="none" stroke="currentColor" stroke-width="1.5"/><circle cx="12" cy="12" r="5" fill="none" stroke="currentColor" stroke-width="1.5"/><circle cx="18" cy="6" r="1.2" fill="currentColor" stroke="none"/></svg>
+            Reel
+          </div>
+          <div class="p-play"><svg viewBox="0 0 24 24"><polygon points="8 5 19 12 8 19 8 5"></polygon></svg></div>
+        </div>
+        <div class="p-footer">
+          <div class="p-title">Sports Highlights Reel</div>
+          <div class="p-meta">Instagram Reel · Sports · Published</div>
+        </div>
+      </a>
+    </div>
+  </section>
+
+  <!-- ================================================================
+       02 · LONG-FORM
+  ================================================================ -->
+  <section class="portfolio-section alt" id="long-form">
+    <div class="section-header">
+      <div>
+        <div class="section-label reveal">02 — Long-form</div>
+        <h2 class="section-title clip-reveal">Content that goes the distance.</h2>
+      </div>
+      <a href="https://www.youtube.com/@insidebanters" target="_blank" class="section-link reveal">See more on YouTube →</a>
+    </div>
+
+    <div class="lf-grid">
+      <a href="https://youtu.be/KDWmsioOhoM" target="_blank" class="p-card lf-card reveal">
+        <div class="p-thumb lf-g1">
+          <img class="p-thumb-img" src="images/yt-KDWmsioOhoM.jpg" alt="Long-form Educational Content thumbnail" loading="lazy">
+          <span class="p-pill">Educational</span>
+          <div class="p-platform-badge">
+            <svg viewBox="0 0 24 24"><path d="M22.54 6.42a2.78 2.78 0 00-1.94-2C18.88 4 12 4 12 4s-6.88 0-8.6.46a2.78 2.78 0 00-1.94 2A29 29 0 001 12a29 29 0 00.46 5.58A2.78 2.78 0 003.4 19.6C5.12 20 12 20 12 20s6.88 0 8.6-.46a2.78 2.78 0 001.94-2A29 29 0 0023 12a29 29 0 00-.46-5.58z" fill="currentColor" stroke="none"/><polygon points="9.75 15.02 15.5 12 9.75 8.98 9.75 15.02" fill="#080808" stroke="none"/></svg>
+            YouTube
+          </div>
+          <div class="p-play"><svg viewBox="0 0 24 24"><polygon points="8 5 19 12 8 19 8 5"></polygon></svg></div>
+        </div>
+        <div class="p-footer">
+          <div class="p-title">Long-form Educational Content</div>
+          <div class="p-meta">YouTube · Educational · Published</div>
+        </div>
+      </a>
+
+      <a href="https://youtu.be/_ILM_g_SbRI" target="_blank" class="p-card lf-card reveal" data-delay="0.08">
+        <div class="p-thumb lf-g2">
+          <img class="p-thumb-img" src="images/yt-_ILM_g_SbRI.jpg" alt="Long-form Sports Content thumbnail" loading="lazy">
+          <span class="p-pill">Sports</span>
+          <div class="p-platform-badge">
+            <svg viewBox="0 0 24 24"><path d="M22.54 6.42a2.78 2.78 0 00-1.94-2C18.88 4 12 4 12 4s-6.88 0-8.6.46a2.78 2.78 0 00-1.94 2A29 29 0 001 12a29 29 0 00.46 5.58A2.78 2.78 0 003.4 19.6C5.12 20 12 20 12 20s6.88 0 8.6-.46a2.78 2.78 0 001.94-2A29 29 0 0023 12a29 29 0 00-.46-5.58z" fill="currentColor" stroke="none"/><polygon points="9.75 15.02 15.5 12 9.75 8.98 9.75 15.02" fill="#080808" stroke="none"/></svg>
+            YouTube
+          </div>
+          <div class="p-play"><svg viewBox="0 0 24 24"><polygon points="8 5 19 12 8 19 8 5"></polygon></svg></div>
+        </div>
+        <div class="p-footer">
+          <div class="p-title">Long-form Sports Content</div>
+          <div class="p-meta">YouTube · Sports · Published</div>
+        </div>
+      </a>
+
+      <a href="https://youtu.be/I8qqpswpZh4" target="_blank" class="p-card lf-card reveal" data-delay="0.16">
+        <div class="p-thumb lf-g3">
+          <img class="p-thumb-img" src="images/yt-I8qqpswpZh4.jpg" alt="Sports Content Full Episode thumbnail" loading="lazy">
+          <span class="p-pill">Sports</span>
+          <div class="p-platform-badge">
+            <svg viewBox="0 0 24 24"><path d="M22.54 6.42a2.78 2.78 0 00-1.94-2C18.88 4 12 4 12 4s-6.88 0-8.6.46a2.78 2.78 0 00-1.94 2A29 29 0 001 12a29 29 0 00.46 5.58A2.78 2.78 0 003.4 19.6C5.12 20 12 20 12 20s6.88 0 8.6-.46a2.78 2.78 0 001.94-2A29 29 0 0023 12a29 29 0 00-.46-5.58z" fill="currentColor" stroke="none"/><polygon points="9.75 15.02 15.5 12 9.75 8.98 9.75 15.02" fill="#080808" stroke="none"/></svg>
+            YouTube
+          </div>
+          <div class="p-play"><svg viewBox="0 0 24 24"><polygon points="8 5 19 12 8 19 8 5"></polygon></svg></div>
+        </div>
+        <div class="p-footer">
+          <div class="p-title">Sports Content — Full Episode</div>
+          <div class="p-meta">YouTube · Sports · Published</div>
+        </div>
+      </a>
+    </div>
+  </section>
+
+
+
+  <!-- UNPUBLISHED WORK CTA -->
+  <section class="unpublished-cta">
+    <div class="unpublished-cta-bg" id="ctaBg"></div>
+    <div class="unpublished-content">
+      <div class="section-label reveal">More Work</div>
+      <h2 class="unpublished-headline reveal" data-delay="0.1">Want to see<em>unpublished work?</em></h2>
+      <p class="unpublished-sub reveal" data-delay="0.2">Access my private collection of edits, experiments, and unreleased projects — all in one place.</p>
+      <a href="https://drive.google.com/drive/folders/18vWcjySiS6dm7j9dTbNmglPtAESNqV2m?usp=sharing" target="_blank" class="btn-solid reveal" data-delay="0.3">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 01-2 2H5a2 2 0 01-2-2V8a2 2 0 012-2h6"></path><polyline points="15 3 21 3 21 9"></polyline><line x1="10" y1="14" x2="21" y2="3"></line></svg>
+        View Unpublished Work
+      </a>
+    </div>
+  </section>
+
+  <!-- TOOLS BAR -->
+  <div class="tools-bar">
+    <div class="tools-label reveal">Tools I Use</div>
+    <div class="tools-row reveal" data-delay="0.1">
+      <span class="tool-tag"><img src="images/adobepremierepro.svg" alt="Premiere Pro">Premiere Pro</span>
+      <span class="tool-tag"><img src="images/adobeaftereffects.svg" alt="After Effects">After Effects</span>
+      <span class="tool-tag"><img src="images/audacity.svg" alt="Audacity">Audacity</span>
+      <span class="tool-tag"><img src="images/adobephotoshop.svg" alt="Photoshop">Photoshop</span>
+      <span class="tool-tag"><img src="images/capcut.svg" alt="CapCut">CapCut</span>
+      <span class="tool-tag"><img src="images/canva.svg" alt="Canva">Canva</span>
+    </div>
+  </div>
+
+  <!-- FOOTER -->
+  <footer class="footer" id="footer">
+    <div class="footer-top">
+      <div class="footer-logo">Anshuman Singh<span>.</span></div>
+      <ul class="footer-nav">
+        <li><a href="#short-form">Short-form</a></li>
+        <li><a href="#long-form">Long-form</a></li>
+        <li><a href="mailto:theanshuman8singh@gmail.com">Contact</a></li>
+      </ul>
+    </div>
+    <div class="footer-bottom">
+      <ul class="footer-socials">
+        <li>
+          <a href="https://www.instagram.com/anshuman.singh.7/" target="_blank">
+            <svg viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><circle cx="12" cy="12" r="5"/><circle cx="18" cy="6" r="1.2" fill="currentColor" stroke="none"/></svg>
+            @anshuman.singh.7
+          </a>
+        </li>
+        <li>
+          <a href="https://www.instagram.com/insidebanters/" target="_blank">
+            <svg viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><circle cx="12" cy="12" r="5"/><circle cx="18" cy="6" r="1.2" fill="currentColor" stroke="none"/></svg>
+            @insidebanters
+          </a>
+        </li>
+        <li>
+          <a href="https://www.instagram.com/gazingmindset/" target="_blank">
+            <svg viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><circle cx="12" cy="12" r="5"/><circle cx="18" cy="6" r="1.2" fill="currentColor" stroke="none"/></svg>
+            @gazingmindset
+          </a>
+        </li>
+        <li>
+          <a href="https://www.youtube.com/@insidebanters" target="_blank">
+            <svg viewBox="0 0 24 24"><path d="M22.54 6.42a2.78 2.78 0 00-1.94-2C18.88 4 12 4 12 4s-6.88 0-8.6.46a2.78 2.78 0 00-1.94 2A29 29 0 001 12a29 29 0 00.46 5.58A2.78 2.78 0 003.4 19.6C5.12 20 12 20 12 20s6.88 0 8.6-.46a2.78 2.78 0 001.94-2A29 29 0 0023 12a29 29 0 00-.46-5.58z" fill="none" stroke="currentColor" stroke-width="1.5"/><polygon points="9.75 15.02 15.5 12 9.75 8.98 9.75 15.02" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>
+            insidebanters
+          </a>
+        </li>
+        <li>
+          <a href="mailto:theanshuman8singh@gmail.com">
+            <svg viewBox="0 0 24 24"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+            theanshuman8singh@gmail.com
+          </a>
+        </li>
+      </ul>
+      <div class="footer-copy">© 2026 Anshuman Singh. All rights reserved.</div>
+    </div>
+  </footer>
+
+  <!-- SCRIPTS -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+  <script src="https://unpkg.com/@studio-freight/lenis@1.0.42/dist/lenis.min.js"></script>
+  <script>
+    gsap.registerPlugin(ScrollTrigger);
+
+    // =========================================================================
+    // SMOOTH SCROLL (LENIS)
+    // =========================================================================
+    const lenis = new Lenis({
+      duration: 1.2,
+      easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
+      smoothWheel: true,
+      wheelMultiplier: 1,
+      touchMultiplier: 2
+    });
+
+    // Anchor link handling for Lenis
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+      anchor.addEventListener('click', function (e) {
+        e.preventDefault();
+        const target = document.querySelector(this.getAttribute('href'));
+        if (target) {
+          lenis.scrollTo(target, { offset: -100 });
+        }
+      });
+    });
+
+    // Sync Lenis with GSAP ScrollTrigger
+    lenis.on('scroll', ScrollTrigger.update);
+    gsap.ticker.add((time) => {
+      lenis.raf(time * 1000);
+    });
+    gsap.ticker.lagSmoothing(0);
+
+    // =========================================================================
+    // CURSOR
+    // =========================================================================
+    (() => {
+      const dot  = document.getElementById('cursorDot');
+      const ring = document.getElementById('cursorRing');
+      if (!dot || !ring) return;
+      if (window.matchMedia('(max-width:640px)').matches) return;
+
+      let mouseX = 0, mouseY = 0, ringX = 0, ringY = 0;
+
+      window.addEventListener('mousemove', e => {
+        mouseX = e.clientX; mouseY = e.clientY;
+        dot.style.left = mouseX + 'px';
+        dot.style.top  = mouseY + 'px';
+      });
+
+      (function followRing() {
+        ringX += (mouseX - ringX) * 0.12;
+        ringY += (mouseY - ringY) * 0.12;
+        ring.style.left = ringX + 'px';
+        ring.style.top  = ringY + 'px';
+        requestAnimationFrame(followRing);
+      })();
+
+      document.querySelectorAll('a, button, .p-card, .tool-tag').forEach(el => {
+        el.addEventListener('mouseenter', () => document.body.classList.add('cursor-hover'));
+        el.addEventListener('mouseleave', () => document.body.classList.remove('cursor-hover'));
+      });
+    })();
+
+    // =========================================================================
+    // PAGE LOAD TIMELINE
+    // =========================================================================
+    document.addEventListener('DOMContentLoaded', () => {
+
+      const tl = gsap.timeline({ defaults: { ease: 'power3.out' } });
+      tl.from('.nav',              { opacity:0, y:-20, duration:0.6 })
+        .from('.hero-eyebrow',     { opacity:0, y:20,  duration:0.7 }, '<0.12')
+        .to  ('.eyebrow-line',     { width:32, duration:0.6, ease:'power2.out' }, '<0.2')
+        .from('.hero-avatar',      { opacity:0, scale:0.8, duration:0.7, ease:'back.out(1.5)' }, '<0.12')
+        .from('.hero-title-line:first-child .hero-title-inner', { y:'100%', duration:0.9 }, '<0.12')
+        .from('.hero-title-line:last-child  .hero-title-inner', { y:'100%', duration:0.9 }, '<0.08')
+        .from('.hero-subtitle',    { opacity:0, y:20,  duration:0.7 }, '<0.12')
+        .from('.hero-actions',     { opacity:0, y:20,  duration:0.7 }, '<0.12')
+        .from('.hero-scroll-hint', { opacity:0,        duration:0.5 }, '<0.12');
+
+      // Scroll line pulse
+      gsap.to('.scroll-line', {
+        scaleY:0.3, transformOrigin:'top center',
+        duration:1, ease:'sine.inOut', yoyo:true, repeat:-1
+      });
+
+      // =====================================================================
+      // SCROLL REVEAL
+      // =====================================================================
+      const observer = new IntersectionObserver(entries => {
+        entries.forEach(entry => {
+          if (!entry.isIntersecting) return;
+          const delay = parseFloat(entry.target.dataset.delay) || 0;
+          gsap.to(entry.target, { opacity:1, y:0, duration:0.85, delay, ease:'power3.out' });
+          observer.unobserve(entry.target);
+        });
+      }, { threshold:0.1, rootMargin:'0px 0px -40px 0px' });
+
+      document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+      // =====================================================================
+      // CLIP REVEAL
+      // =====================================================================
+      document.querySelectorAll('.clip-reveal').forEach(el => {
+        ScrollTrigger.create({
+          trigger: el, start:'top 80%', once:true,
+          onEnter: () => gsap.to(el, { clipPath:'inset(0 0% 0 0)', duration:1, ease:'power3.inOut' })
+        });
+      });
+
+      // =====================================================================
+      // NAV SCROLL
+      // =====================================================================
+      const nav = document.getElementById('nav');
+      ScrollTrigger.create({
+        start: 60,
+        onUpdate: self => nav.classList.toggle('scrolled', self.scroll() > 60)
+      });
+
+      // =====================================================================
+      // CARD TILT
+      // =====================================================================
+      const isTouch = 'ontouchstart' in window || navigator.maxTouchPoints > 0;
+      if (!isTouch) {
+        document.querySelectorAll('.p-card').forEach(card => {
+          card.addEventListener('mousemove', e => {
+            const r = card.getBoundingClientRect();
+            const x = (e.clientX - r.left) / r.width  - 0.5;
+            const y = (e.clientY - r.top)  / r.height - 0.5;
+            gsap.to(card, { rotateY: x * 8, rotateX: -y * 8, duration:0.4, ease:'power2.out' });
+          });
+          card.addEventListener('mouseleave', () => {
+            gsap.to(card, { rotateX:0, rotateY:0, duration:0.5, ease:'power3.out' });
+          });
+        });
+      }
+
+      // =====================================================================
+      // MARQUEE
+      // =====================================================================
+      const track = document.getElementById('marqueeTrack');
+      track.style.animation = 'none';
+      const trackWidth = track.scrollWidth / 2;
+
+      const marqTween = gsap.to(track, {
+        x: -trackWidth, duration:30, ease:'none', repeat:-1,
+        modifiers: { x: gsap.utils.unitize(x => parseFloat(x) % trackWidth) }
+      });
+
+      let lastY = window.scrollY;
+      window.addEventListener('scroll', () => {
+        const delta = window.scrollY - lastY;
+        lastY = window.scrollY;
+        const ts = gsap.utils.clamp(-1, 3, 1 + delta * 0.05);
+        gsap.to(marqTween, { timeScale: ts, duration:0.3, overwrite:true });
+      });
+
+      // =====================================================================
+      // CTA GLOW PULSE
+      // =====================================================================
+      const ctaBg = document.getElementById('ctaBg');
+      if (ctaBg) {
+        gsap.fromTo(ctaBg,
+          { opacity: 0.6 },
+          { opacity: 1.4, duration:3, ease:'sine.inOut', yoyo:true, repeat:-1 }
+        );
+      }
+
+      // =====================================================================
+      // FOOTER REVEAL
+      // =====================================================================
+      ScrollTrigger.create({
+        trigger:'#footer', start:'top 90%', once:true,
+        onEnter: () => gsap.from('#footer .footer-top, #footer .footer-bottom', {
+          opacity:0, y:20, stagger:0.15, duration:0.7, ease:'power2.out'
+        })
+      });
+
+      ScrollTrigger.refresh();
+    });
+  </script>
+</body>
+</html>
