@@ -360,6 +360,24 @@
     .lf-g3 { background: linear-gradient(135deg, #0f1923, #1a2840); }
     .lf-g4 { background: linear-gradient(135deg, #1a1205, #2d1f00); }
 
+    /* ===== DESIGN ===== */
+    .design-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 16px;
+      perspective: 1200px;
+      max-width: 1140px;
+      margin: 0 auto;
+    }
+    .design-card-featured {
+      grid-column: 1 / -1;
+    }
+    .design-card .p-thumb { aspect-ratio: 16/9; }
+    .design-card-featured .p-thumb { aspect-ratio: 21/9; }
+    .dg-g1 { background: linear-gradient(135deg, #1a0000, #3d0000); }
+    .dg-g2 { background: linear-gradient(135deg, #e8e4df, #f5f5f7); }
+    .dg-g3 { background: linear-gradient(135deg, #1a1a1a, #0d0d0d); }
+
     /* ===== THUMBNAILS ===== */
     .th-grid {
       display: grid;
@@ -633,6 +651,7 @@
       <ul class="nav-links">
         <li><a href="#short-form">Short-form</a></li>
         <li><a href="#long-form">Long-form</a></li>
+        <li><a href="#design">Design</a></li>
       </ul>
       <a href="mailto:theanshuman8singh@gmail.com" class="nav-cta">Get in Touch</a>
     </div>
@@ -925,6 +944,70 @@
 
 
 
+  <!-- ================================================================
+       03 · DESIGN
+  ================================================================ -->
+  <section class="portfolio-section" id="design">
+    <div class="section-header">
+      <div>
+        <div class="section-label reveal">03 — Design</div>
+        <h2 class="section-title clip-reveal">Visuals that make a statement.</h2>
+      </div>
+    </div>
+
+    <div class="design-grid">
+      <a href="https://drive.google.com/file/d/1ANr4yeNmo4c4P_d4PVy7iDCWlAlDvJLo/view?usp=sharing" target="_blank" class="p-card design-card design-card-featured reveal">
+        <div class="p-thumb dg-g1">
+          <img class="p-thumb-img" src="images/HOUNARABLE SPIDEY.png" alt="Honourable Spidey design" loading="lazy" style="object-position: center top;">
+          <span class="p-pill">Graphic Design</span>
+          <div class="p-platform-badge">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5" fill="currentColor" stroke="none"/><polyline points="21 15 16 10 5 21"/></svg>
+            Design
+          </div>
+          <div class="p-play" style="opacity:0;"></div>
+        </div>
+        <div class="p-footer">
+          <div class="p-title">Honourable Spidey</div>
+          <div class="p-meta">Graphic Design · Illustration · Portfolio</div>
+        </div>
+      </a>
+
+      <a href="https://drive.google.com/file/d/1jC74jd0C0KBaKKXShAugNE7WkmizxGxb/view?usp=sharing" target="_blank" class="p-card design-card reveal" data-delay="0.08">
+        <div class="p-thumb dg-g2">
+          <img class="p-thumb-img" src="images/bowl.png" alt="Bowl logo design" loading="lazy" style="object-fit: contain; padding: 20px;">
+          <span class="p-pill" style="color: #1a1a2e; border-color: #1a1a2e; background: rgba(255,255,255,0.8);">Logo Design</span>
+          <div class="p-platform-badge" style="color: #1a1a2e; background: rgba(255,255,255,0.72);">
+            <svg viewBox="0 0 24 24" fill="none" stroke="#1a1a2e" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5" fill="#1a1a2e" stroke="none"/><polyline points="21 15 16 10 5 21"/></svg>
+            Design
+          </div>
+          <div class="p-play" style="opacity:0;"></div>
+        </div>
+        <div class="p-footer">
+          <div class="p-title">Bowl</div>
+          <div class="p-meta">Logo Design · Branding · Portfolio</div>
+        </div>
+      </a>
+
+      <a href="https://drive.google.com/file/d/1VDUJjpqbaOdU0ISoulFbN2Mbf9f-KcPt/view?usp=sharing" target="_blank" class="p-card design-card reveal" data-delay="0.16">
+        <div class="p-thumb dg-g3">
+          <img class="p-thumb-img" src="images/nike_jazz do it.png" alt="Nike Jazz Do It poster design" loading="lazy">
+          <span class="p-pill">Poster Design</span>
+          <div class="p-platform-badge">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5" fill="currentColor" stroke="none"/><polyline points="21 15 16 10 5 21"/></svg>
+            Design
+          </div>
+          <div class="p-play" style="opacity:0;"></div>
+        </div>
+        <div class="p-footer">
+          <div class="p-title">Nike — Jazz Do It</div>
+          <div class="p-meta">Poster Design · Concept Art · Portfolio</div>
+        </div>
+      </a>
+    </div>
+  </section>
+
+
+
   <!-- UNPUBLISHED WORK CTA -->
   <section class="unpublished-cta">
     <div class="unpublished-cta-bg" id="ctaBg"></div>
@@ -959,6 +1042,7 @@
       <ul class="footer-nav">
         <li><a href="#short-form">Short-form</a></li>
         <li><a href="#long-form">Long-form</a></li>
+        <li><a href="#design">Design</a></li>
         <li><a href="mailto:theanshuman8singh@gmail.com">Contact</a></li>
       </ul>
     </div>
